@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tharun Pilla — Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#0a0d13;
+    --bg-1:#10141d;
+    --bg-2:#161b26;
+    --line:#232a3a;
+    --line-soft:#1a2030;
+    --text-0:#e6e3d8;
+    --text-1:#9aa0b4;
+    --text-2:#5c6378;
+    --amber:#e0a458;
+    --amber-dim:#b3823f;
+    --teal:#68bfae;
+    --red:#c9686a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-0);
+    color:var(--text-0);
+    font-family:'IBM Plex Sans',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--amber);color:var(--bg-0);}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  /* subtle grid texture on body */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.25;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{max-width:900px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+
+  /* ---- nav ---- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,13,19,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;max-width:960px;}
+  .brand{font-size:14px;letter-spacing:0.02em;color:var(--text-0);}
+  .brand .dot{color:var(--amber);}
+  .navlinks{display:flex;gap:28px;font-size:13px;color:var(--text-1);}
+  .navlinks a{padding:4px 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s;}
+  .navlinks a:hover{color:var(--amber);border-color:var(--amber-dim);}
+  .navlinks .status{display:flex;align-items:center;gap:6px;color:var(--teal);}
+  .navlinks .status .pulse{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+  /* ---- hero: editor window ---- */
+  header{padding:64px 0 40px;}
+  .editor{
+    background:var(--bg-1);
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 40px 80px -40px rgba(0,0,0,0.6);
+  }
+  .editor-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:10px 14px;
+    background:var(--bg-2);
+    border-bottom:1px solid var(--line);
+  }
+  .editor-dot{width:10px;height:10px;border-radius:50%;}
+  .editor-dot:nth-child(1){background:#4a4f5e;}
+  .editor-dot:nth-child(2){background:#4a4f5e;}
+  .editor-dot:nth-child(3){background:#4a4f5e;}
+  .editor-tabs{margin-left:16px;display:flex;gap:2px;font-size:12px;color:var(--text-2);}
+  .editor-tab{padding:4px 12px;border-radius:4px 4px 0 0;}
+  .editor-tab.active{background:var(--bg-1);color:var(--amber);}
+  .editor-body{padding:36px 40px 44px;font-size:15px;}
+  .editor-body .ln{color:var(--text-2);display:inline-block;width:26px;user-select:none;}
+  .code-line{white-space:pre-wrap;}
+  .kw{color:var(--teal);}
+  .str{color:var(--amber);}
+  .prop{color:#8ab4e0;}
+  .com{color:var(--text-2);}
+  .cursor{display:inline-block;width:8px;height:17px;background:var(--amber);vertical-align:middle;animation:blink 1s step-end infinite;margin-left:2px;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero-meta{display:flex;gap:24px;margin-top:22px;font-size:13px;color:var(--text-1);flex-wrap:wrap;}
+  .hero-meta span{display:flex;align-items:center;gap:8px;}
+  .hero-meta b{color:var(--text-0);font-weight:500;}
+
+  /* ---- section shell ---- */
+  section{padding:72px 0;border-top:1px solid var(--line-soft);}
+  .section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:36px;}
+  .section-head .idx{color:var(--amber-dim);font-size:13px;}
+  .section-head h2{font-size:22px;font-weight:500;letter-spacing:-0.01em;}
+  .section-head .file{color:var(--text-2);font-size:13px;margin-left:auto;}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;}
+  .about-grid p{color:var(--text-1);font-size:15px;margin-bottom:16px;max-width:52ch;}
+  .about-grid p b{color:var(--text-0);font-weight:500;}
+  .stack-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  .stack-row{display:flex;justify-content:space-between;padding:10px 14px;font-size:13px;border-bottom:1px solid var(--line);}
+  .stack-row:last-child{border-bottom:none;}
+  .stack-row .k{color:var(--text-2);}
+  .stack-row .v{color:var(--text-0);}
+  @media (max-width:720px){.about-grid{grid-template-columns:1fr;}}
+
+  /* projects as commit log */
+  .project{
+    display:grid;grid-template-columns:88px 1fr;gap:20px;
+    padding:22px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .project:first-child{padding-top:0;}
+  .project:last-child{border-bottom:none;}
+  .project .hash{color:var(--amber-dim);font-size:13px;padding-top:2px;}
+  .project h3{font-size:17px;font-weight:500;margin-bottom:6px;}
+  .project h3 a:hover{color:var(--amber);}
+  .project p{color:var(--text-1);font-size:14px;max-width:58ch;margin-bottom:10px;}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;}
+  .tag{font-size:11px;color:var(--teal);border:1px solid #223a35;background:#0e1a17;padding:3px 8px;border-radius:4px;}
+  .project-links{margin-top:10px;display:flex;gap:16px;font-size:12px;}
+  .project-links a{color:var(--text-1);border-bottom:1px solid var(--line);}
+  .project-links a:hover{color:var(--amber);border-color:var(--amber-dim);}
+
+  /* experience timeline */
+  .timeline{position:relative;padding-left:26px;}
+  .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line);}
+  .tl-item{position:relative;padding-bottom:34px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:"";position:absolute;left:-26px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--bg-0);border:2px solid var(--amber-dim);}
+  .tl-item.current::before{border-color:var(--teal);}
+  .tl-time{font-size:12px;color:var(--text-2);margin-bottom:4px;}
+  .tl-role{font-size:15px;font-weight:500;}
+  .tl-role .co{color:var(--text-1);font-weight:400;}
+  .tl-desc{color:var(--text-1);font-size:14px;margin-top:6px;max-width:58ch;}
+
+  /* contact terminal */
+  .terminal{
+    background:var(--bg-1);border:1px solid var(--line);border-radius:8px;
+    padding:28px 32px;font-size:14px;
+  }
+  .terminal .row{display:flex;gap:10px;margin-bottom:10px;}
+  .terminal .prompt{color:var(--teal);}
+  .terminal .path{color:var(--amber);}
+  .terminal a{border-bottom:1px solid var(--line);}
+  .terminal a:hover{color:var(--amber);border-color:var(--amber-dim);}
+
+  footer{padding:36px 0 60px;text-align:center;color:var(--text-2);font-size:12px;}
+
+  @media (max-width:640px){
+    .editor-body{padding:26px 20px;font-size:13.5px;}
+    header{padding:44px 0 28px;}
+    section{padding:52px 0;}
+    .project{grid-template-columns:1fr;gap:6px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand mono">tharun<span class="dot">.</span>pilla</div>
+    <div class="navlinks mono">
+      <a href="#about">about</a>
+      <a href="#work">projects</a>
+      <a href="#experience">experience</a>
+      <a href="#contact">contact</a>
+      <span class="status"><span class="pulse"></span>open to work</span>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="editor">
+      <div class="editor-bar">
+        <span class="editor-dot"></span><span class="editor-dot"></span><span class="editor-dot"></span>
+        <div class="editor-tabs">
+          <div class="editor-tab active">about.ts</div>
+          <div class="editor-tab">contact.ts</div>
+        </div>
+      </div>
+      <div class="editor-body mono">
+        <div class="code-line"><span class="ln">1</span><span class="kw">const</span> engineer = {</div>
+        <div class="code-line"><span class="ln">2</span>&nbsp;&nbsp;<span class="prop">name</span>: <span class="str">'Tharun Pilla'</span>,</div>
+        <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;<span class="prop">role</span>: <span class="str">'Data Engineer'</span>,</div>
+        <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;<span class="prop">focus</span>: [<span class="str">'ETL pipelines'</span>, <span class="str">'PySpark'</span>, <span class="str">'Gen AI'</span>],</div>
+        <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;<span class="prop">based_in</span>: <span class="str">'Visakhapatnam, IN'</span>, <span class="com">// open to remote</span></div>
+        <div class="code-line"><span class="ln">6</span>&nbsp;&nbsp;<span class="prop">clients</span>: [<span class="str">'Willis-Knighton Health System'</span>, <span class="str">'Pfizer'</span>],</div>
+        <div class="code-line"><span class="ln">7</span>};<span class="cursor"></span></div>
+      </div>
+    </div>
+    <div class="hero-meta mono">
+      <span><b>2+</b>&nbsp;yrs experience</span>
+      <span><b>2</b>&nbsp;enterprise clients</span>
+      <span><b>1x</b>&nbsp;national hackathon winner</span>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx mono">01</span>
+      <h2>About</h2>
+      <span class="file mono">about.md</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I build the pipelines that turn messy, high-volume healthcare data into datasets people can actually trust. My work sits at the intersection of <b>ETL engineering</b> and <b>data quality</b> — reconciliation, validation frameworks, and reporting layers for enterprise systems.</p>
+        <p>Most recently I've been pairing that with Generative AI — building RAG pipelines and vector-search tooling on top of the platforms I maintain. I like data problems where correctness matters as much as speed, which healthcare tends to demand by default.</p>
+      </div>
+      <div class="stack-list mono">
+        <div class="stack-row"><span class="k">languages</span><span class="v">SQL, Python</span></div>
+        <div class="stack-row"><span class="k">data eng</span><span class="v">PySpark, Databricks, Delta Lake</span></div>
+        <div class="stack-row"><span class="k">databases</span><span class="v">Postgres, MySQL, BigQuery, MongoDB</span></div>
+        <div class="stack-row"><span class="k">cloud</span><span class="v">GCP, AWS, Azure</span></div>
+        <div class="stack-row"><span class="k">gen ai</span><span class="v">LangChain, RAG, OpenAI API</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx mono">02</span>
+      <h2>Selected work</h2>
+      <span class="file mono">git log --oneline</span>
+    </div>
+
+    <div class="project">
+      <div class="hash mono">a3f9c1</div>
+      <div>
+        <h3><a href="https://github.com/tarunsaipilla" target="_blank" rel="noopener">Rakshak — AI-powered disaster response system</a></h3>
+        <p>National-level hackathon winner. Built ML pipelines on GCP for training, validation, deployment, and monitoring, with a structured database for real-time disaster data aggregation and resource allocation, deployed via Docker with CI/CD.</p>
+        <div class="tags mono"><span class="tag">Python</span><span class="tag">GCP</span><span class="tag">Docker</span><span class="tag">CI/CD</span></div>
+        <div class="project-links mono"><a href="https://github.com/tarunsaipilla" target="_blank" rel="noopener">source</a></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="hash mono">7e21bd</div>
+      <div>
+        <h3><a href="https://github.com/tarunsaipilla" target="_blank" rel="noopener">Cloud data engineering pipeline</a></h3>
+        <p>End-to-end ETL pipeline processing retail sales data with Databricks, PySpark, and Azure Data Factory, structured into Bronze/Silver/Gold layers with Delta Live Tables for automated data quality checks and transformations.</p>
+        <div class="tags mono"><span class="tag">PySpark</span><span class="tag">Databricks</span><span class="tag">Delta Lake</span><span class="tag">ADF</span></div>
+        <div class="project-links mono"><a href="https://github.com/tarunsaipilla" target="_blank" rel="noopener">source</a></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="hash mono">40c8aa</div>
+      <div>
+        <h3>Healthcare data validation & reconciliation framework</h3>
+        <p>Built for Willis-Knighton Health System — Python automation workflows for validating and reconciling enterprise healthcare transaction data, with SQL-based ETL using stored procedures, CTEs, and window functions to improve reporting accuracy.</p>
+        <div class="tags mono"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Azure Data Factory</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx mono">03</span>
+      <h2>Experience</h2>
+      <span class="file mono">history.log</span>
+    </div>
+    <div class="timeline">
+      <div class="tl-item current">
+        <div class="tl-time mono">Aug 2024 — present</div>
+        <div class="tl-role">Data Engineer <span class="co">· The Shams Group (client: Willis-Knighton Health System)</span></div>
+        <div class="tl-desc">Built Python automation for data validation, reconciliation, and reporting across enterprise healthcare datasets; designed scalable ETL workflows integrating SQL, Python, and Azure Data Factory.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time mono">Jun 2023 — Aug 2024</div>
+        <div class="tl-role">Data Engineer <span class="co">· Shivitech Global Services (client: Pfizer)</span></div>
+        <div class="tl-desc">Built Python and SQL data processing workflows for healthcare analytics, designed transformation pipelines for BI reporting, and created production-ready datasets for Power BI dashboards.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time mono">2020 — 2024</div>
+        <div class="tl-role">B.E. Computer Science Engineering <span class="co">· Chandigarh University</span></div>
+        <div class="tl-desc">Specialization in Artificial Intelligence and Machine Learning.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="idx mono">04</span>
+      <h2>Get in touch</h2>
+      <span class="file mono">contact.sh</span>
+    </div>
+    <div class="terminal mono">
+      <div class="row"><span class="prompt">$</span><span>whoami</span></div>
+      <div class="row"><span class="path">tharun.pilla</span></div>
+      <div class="row"><span class="prompt">$</span><span>cat contact.txt</span></div>
+      <div class="row">email: <a href="mailto:pillatharun78@gmail.com">pillatharun78@gmail.com</a></div>
+      <div class="row">phone: <a href="tel:+918074751221">+91 8074751221</a></div>
+      <div class="row">github: <a href="https://github.com/tarunsaipilla" target="_blank" rel="noopener">github.com/tarunsaipilla</a></div>
+      <div class="row">linkedin: <a href="https://linkedin.com/in/tharun-pilla-232015231" target="_blank" rel="noopener">linkedin.com/in/tharun-pilla-232015231</a></div>
+      <div class="row">location: Visakhapatnam, India</div>
+      <div class="row"><span class="prompt">$</span><span class="cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="mono">built by tharun pilla · 2026</footer>
+
+</body>
+</html>
